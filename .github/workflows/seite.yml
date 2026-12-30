@@ -17,7 +17,12 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
+      - run: tar --exclude .git --exclude .github -cf "$RUNNER_TEMP/artifact.tar" .
+        env:
+          COPYFILE_DISABLE: 1
+      - uses: actions/upload-artifact@v4
         with:
-          path: .
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
       - uses: actions/deploy-pages@v4
